@@ -49,3 +49,7 @@ This template needs III DevOps 0.5.0 or newer. On an older one the pipeline cann
 
 Scans such as SonarQube and Semgrep are switched on under **Pipeline Settings** on the platform, not in these
 files.
+
+## License
+
+The template is under the [MIT License](LICENSE); how to license the code you add is up to you.

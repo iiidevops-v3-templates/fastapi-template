@@ -46,3 +46,7 @@ docker run --rm -p 8000:8000 fastapi-app
 | `iiidevops/` | 由平台使用，請保留 |
 
 SonarQube、Semgrep 等掃描請在平台的「**Pipeline 設定**」開啟，不用修改這些檔案。
+
+## 授權
+
+範本採用 [MIT 授權](LICENSE)；您自己加上的程式要用什麼授權，由您決定。
