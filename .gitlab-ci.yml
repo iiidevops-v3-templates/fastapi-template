@@ -4,6 +4,7 @@ include:
   - project: "$IIIDEVOPS_TEMPLATE/shared-ci-configs"
     ref: main
     file: '/stages.gitlab-ci.yml'
+  - component: $CI_SERVER_FQDN/$IIIDEVOPS_TEMPLATE/plugin-ci/all@main
 
 workflow:
   rules:

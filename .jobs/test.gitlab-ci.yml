@@ -1,0 +1,11 @@
+test::pytest:
+  stage: test
+  image: astral/uv:0.14-python3.14-trixie-slim
+  needs: [] # does not wait for the scans
+  script:
+    - uv sync --locked
+    - uv run --no-sync pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml

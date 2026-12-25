@@ -1,5 +1,5 @@
 {
-    "name": "FastAPI Tempalate",
-    "description": "A FastAPI template for building APIs quickly and efficiently.",
+    "name": "FastAPI Template",
+    "description": "A small FastAPI project to start from: a health check, an example endpoint, tests and a Dockerfile.",
     "arguments": []
 }
