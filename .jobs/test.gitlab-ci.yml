@@ -1,11 +1,17 @@
-test::pytest:
-  stage: test
+# In the stage of the scans: when a test fails, nothing is built or deployed. The SonarQube scan of the platform waits for
+# the job of this name and reads its coverage report.
+#
+# This file is yours: change or delete it as you like. To run the tests in another stage, also rename the job, or GitLab
+# refuses the pipeline. If the coverage report moves, change its path both here and in sonar-project.properties
+sonarqube::coverage:
+  stage: scan
   image: astral/uv:0.14-python3.14-trixie-slim
-  needs: [] # does not wait for the scans
+  needs: [] # starts at once
   script:
     - uv sync --locked
-    - uv run --no-sync pytest --junitxml=report.xml
+    - uv run --no-sync pytest --junitxml=report.xml --cov=. --cov-report=term --cov-report=xml
   artifacts:
     when: always
+    paths: [coverage.xml]
     reports:
       junit: report.xml
