@@ -47,6 +47,11 @@ docker run --rm -p 8000:8000 fastapi-app
 
 SonarQube、Semgrep 等掃描請在平台的「**Pipeline 設定**」開啟，不用修改這些檔案。
 
+測試和掃描同時開始，建置與部署的 job 在它們之後才執行。**測試失敗時，不會建置，也不會部署。**掃描失敗只會顯示警告。
+
+只有 SonarQube 掃描會等測試跑完，並讀取測試的覆蓋率，所以測試失敗時不會掃描。它用名稱尋找測試的 job，請保留
+`sonarqube::coverage` 這個名稱。沒有開啟 SonarQube 時，這個 job 照樣執行。III DevOps 0.6.0 之前的版本，掃描不會等測試，也不會顯示覆蓋率。
+
 ## 授權
 
 範本採用 [MIT 授權](LICENSE)；您自己加上的程式要用什麼授權，由您決定。

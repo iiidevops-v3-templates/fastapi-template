@@ -50,6 +50,13 @@ This template needs III DevOps 0.5.0 or newer. On an older one the pipeline cann
 Scans such as SonarQube and Semgrep are switched on under **Pipeline Settings** on the platform, not in these
 files.
 
+The tests start together with the scans, and your build and deploy jobs come after them. **When a test fails, nothing is
+built or deployed.** A scan that fails is only a warning.
+
+The SonarQube scan is the exception: it waits for the tests and reads their coverage, so it does not run when a test
+fails. It finds them by the job's name, so keep `sonarqube::coverage`. The job also runs without that scan. Before
+III DevOps 0.6.0, the scan does not wait and shows no coverage.
+
 ## License
 
 The template is under the [MIT License](LICENSE); how to license the code you add is up to you.
